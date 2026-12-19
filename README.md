@@ -31,13 +31,14 @@ The original archive and weights download separately. The dataset is [egg v1 by 
 
 ## Video and submission
 
-Use a permitted local copy of the [60-second source](https://www.youtube.com/watch?v=Y4JyV94y2_A).
+- **Tracked output video (Google Drive):** [Watch the tracked experiment](https://drive.google.com/file/d/11RG8VmAaQeGHGDQKyLI65_RtP6fCaUIS/view) (`Nosh-Tracked.csv` contains the frame indices and pixel centres).
+- **Source clip:** Use a permitted local copy of the [60-second source](https://www.youtube.com/watch?v=Y4JyV94y2_A) saved as `input.mp4` (original video by Mocomi).
 
 ```bash
 python track.py input.mp4 tracked.mp4
 ffmpeg -i tracked.mp4 -i input.mp4 -map 0:v -map '1:a?' -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart final.mp4
 ```
 
-The first egg begins on the left, travels right and returns. The second then travels right. Review this sequence to check identity continuity. The original video is by Mocomi.
+The first egg begins on the left, travels right and returns. The second then travels right. Review this sequence to check identity continuity.
 
 AI disclosure: OpenAI Codex assisted with visual prompts, group assignments, implementation, trial design, execution, error analysis and writing.
